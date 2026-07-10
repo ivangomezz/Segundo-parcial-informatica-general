@@ -21,9 +21,7 @@
             <main class="columnas-galeria">
               <section class="col-izquierda">
                 <h2>Galeria de Obras</h2>
-                <p>Hacé click en el botón para agrandar la imagen.</p>
-
-                <button id="btn-zoom"> Cambiar Tamaño</button>
+                <p>Hacé click en el botón para ampliar la imagen.</p>
                 <div id="galeria-contenedor" class="galeria-grilla"></div>
               </section>
 
@@ -39,6 +37,11 @@
                 <p>Contacto: <a href="mailto:laurie@artedigital.com">laurie@artedigital.com</a></p>
              <p>Segundo Parcial - Informática General - Artes Multimediales (UNA)</p>
             </footer>
+        </div>
+
+        <div id="modal-zoom" class="modal-oculto">
+            <span id="btn-cerrar-modal">&times;</span>
+            <img id="imagen-maximizada" src="" alt="Obra ampliada">
         </div>
 
         <script src="js/galeria.js"></script>
