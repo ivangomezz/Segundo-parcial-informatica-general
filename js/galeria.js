@@ -1,20 +1,20 @@
 const obras = [
     {
-        nombre: "foto1",
-        anio: 0000,
+        nombre: "chalkroom",
+        anio: 2017,
         img: "img/anderson-1.jpg"
     },
 
     {
-        nombre: "foto2",
-        anio: 0001,
-        img: "img/anderson-2.jpg"
+        nombre: "heart of a dog",
+        anio: 2015,
+        img: "img/heartdog_.jpg"
     },
 
     {
-        nombre: "foto3",
-        anio: 0002,
-        img: "img/anderson-3.jpg"
+        nombre: "Habeas corpus",
+        anio: 2015,
+        img: "img/habeas.jpg"
     }
 ];
 
