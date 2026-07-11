@@ -15,11 +15,54 @@
                 <ul>
                     <li><a href="index.html" class="activo"> Inicio</a></li>
                     <li><a href="galeria.html"> Galeria</a></li>
-                    <li><a href="ejercicio.html"> Repositorio</a></li>
+                    <li><a href="ejercicio.html"> Ejercicio</a></li>
                 </ul>
             </nav>
-            <main class="columnas-galeria">
-              pendiente
+            <main class="contenedor-ejercicio">
+              <h2>Gestión de Repositorio Digital</h2>
+              <section id="sec-paso1" class="caja-formulario">
+             <h3>Paso 1: Configurar Repositorio</h3>
+    
+             <div class="grupo-control">
+             <label for="cant-obras">Cantidad de obras a almacenar:</label>
+               <input type="number" id="cant-obras" min="1" placeholder="Ej: 3">
+             </div>
+    
+              <div class="grupo-control">
+              <label for="tiempo-ms">Tiempo de transferencia (ms por MB):</label>
+              <input type="number" id="tiempo-ms" min="0" placeholder="Ej: 50">
+         </div>
+    
+    <div class="grupo-control">
+        <label for="costo-mb">Costo de almacenamiento mensual (por MB):</label>
+        <input type="number" id="costo-mb" min="0" step="0.01" placeholder="Ej: 0.25">
+    </div>
+    
+    <button id="btn-configurar">Iniciar Carga</button>
+</section>
+
+              <section id="sec-paso2" class="caja-formulario" style="display: none;">
+                <h3>Paso 2: Cargar Obra <span id="num-obra-actual">1</span> de <span id="total-obras-carga">X</span> </h3>
+                <div class="grupo-control">
+                    <label>Nombre de la obra:</label>
+                    <input type="text" id="obra-nombre" placeholder="Ej: 0 Superman">
+                </div>
+                <div class="grupo-control">
+                    <label>Duración (minutos):</label>
+                    <input type="number" id="obra-duracion" min="0.1" step="0.1" placeholder="Ej: 8.3"> 
+                </div>
+                <div class="grupo-control">
+                    <label>Peso del archivo (MB)</label>
+                    <input type="number" id="obra-peso" min="0.1" step="0.1" placeholder="Ej:15.4">
+                </div>
+                <button id="btn-cargar-obra">Guardar Obra</button>
+              </section>
+
+              <section id="sec-resultados" class="caja-resultados" style="display: none;">
+                <h3> Resultado del Análisis</h3>
+                <div id="lista-resultados"></div>
+                <button id="btn-reiniciar" class="btn-alerta">Reiniciar Sistema</button>
+              </section>
             </main>
 
             <footer>
@@ -27,5 +70,6 @@
                 <p>Segundo Parcial - Informática General - Artes Multimediales (UNA)</p>
             </footer>
         </div>
+        <script src="js/actividad.js"></script>
     </body>
 </html>

@@ -246,3 +246,51 @@ button:hover {
     from { transform: scale(0.9); opacity: 0;}
     to {transform: scale(1); opacity: 1;}
 }
+.conenedor-ejercicio {
+    max-width: 800px;
+    margin: 0 auto 2rem auto;
+}
+
+.caja-formulario, .caja-resultados{
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 1.5rem;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+.grupo-control {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.grupo-control label {
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+}
+
+.grupo-control input {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.caja-resultados {
+    border-left: 5px solid #0076a3;
+}
+
+.caja-resultados p {
+    margin: 0.5rem 0;
+    font-size: 1.05rem;
+}
+
+.btn-alerta {
+    background-color: #d9534f !important;
+}
+
+.btn-alerta:hover {
+    background-color: #c9302c !important;
+}
