@@ -1,16 +1,20 @@
 document.addEventListener('DOMContentLoaded', () => {
     console.log("¡El script del ejercicio se cargó correctamente!");
+
+    //guardar datos
     let limiteObras = 0;
     let tiempoMsPorMB = 0;
     let costoMensualPorMB = 0;
-    let obrasCargadas = [];
+    let obrasCargadas = []; 
 
+    // capturar configuracion del paso 1
     const secPaso1 = document.getElementById('sec-paso1');
     const inputCantObras = document.getElementById('cant-obras');
     const inputTiempoMs = document.getElementById('tiempo-ms');
     const inputCostoMb = document.getElementById('costo-mb');
     const btnConfigurar = document.getElementById('btn-configurar');
 
+    //capturar paso 2
     const secPaso2 = document.getElementById('sec-paso2');
     const numObraActual = document.getElementById('num-obra-actual');
     const totalObrasCarga = document.getElementById('total-obras-carga');
@@ -19,10 +23,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const inputPeso = document.getElementById('obra-peso');
     const btnCargarObra = document.getElementById('btn-cargar-obra');
 
+    //capturar paso 3 (respuestas)
     const secResultados = document.getElementById('sec-resultados');
     const listaResultados = document.getElementById('lista-resultados');
     const btnReiniciar = document.getElementById('btn-reiniciar');
 
+    //guardar paso 1
     btnConfigurar.addEventListener('click', () => {
         limiteObras = parseInt(inputCantObras.value);
         tiempoMsPorMB = parseFloat(inputTiempoMs.value);
@@ -43,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
             secPaso2.style.display = "block";
     });
 
+    //guardar obras
     btnCargarObra.addEventListener('click', () =>{
         const nombre = inputNombre.value.trim();
         const duracion = parseFloat(inputDuracion.value);
@@ -68,6 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    //mostrar resultados finales
 function calcularYMostrarResultados() {
         let duracionTotal = 0;
         let pesoTotalRepositorio = 0;
@@ -86,6 +94,7 @@ function calcularYMostrarResultados() {
         const tiempoTransferenciaMayor = obraMayorDuracion.peso * tiempoMsPorMB;
         const presupuestoAnual = pesoTotalRepositorio * costoMensualPorMB * 12;
 
+        //bloque con los resultados para el html
         listaResultados.innerHTML = `
             <p><strong>1. Duración Total:</strong> ${duracionTotal.toFixed(2)} minutos.</p>
             <p><strong>   Duración Promedio:</strong> ${duracionPromedio.toFixed(2)} minutos por obra.</p>
@@ -97,7 +106,7 @@ function calcularYMostrarResultados() {
         secResultados.style.display = "block";
     }
 
-    // --- REINICIAR TODO ---
+    // REINICIAR TODO 
     btnReiniciar.addEventListener('click', () => {
         obrasCargadas = [];
         limiteObras = 0;
@@ -118,7 +127,6 @@ function calcularYMostrarResultados() {
         listaResultados.innerHTML = "";
     });
 
-    // Corregidos los nombres de las funciones para que coincidan con los llamados de arriba
     function toggleInputsSec1(estado) {
         inputCantObras.disabled = estado;
         inputTiempoMs.disabled = estado;

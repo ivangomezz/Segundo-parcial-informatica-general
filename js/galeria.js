@@ -1,3 +1,4 @@
+//array con los datos de las obras
 const obras = [
     {
         nombre: "chalkroom",
@@ -18,8 +19,10 @@ const obras = [
     }
 ];
 
+//captura del contenedor donde van a ir las imagenes
 const contenedorGaleria = document.getElementById('galeria-contenedor')
 
+//recorrido del array para ir generando las obras
 obras.forEach(obra => {
     contenedorGaleria.innerHTML += `
      <div class="tarjeta-obra">
@@ -33,14 +36,18 @@ obras.forEach(obra => {
     `;
 });
 
+//esto es para hacerle zoom a las imagenes, capas tendría que haber hecho otro script
 function activarZoom() {
     const modal = document.getElementById('modal-zoom');
     const imagenMaximizada = document.getElementById('imagen-maximizada');
     const btnCerrar = document.getElementById('btn-cerrar-modal');
+
     const botonesZoom = document.querySelectorAll('.btn-zoom');
 
+    //evento de click para todos los botones
     botonesZoom.forEach(boton => {
         boton.addEventListener('click', (e) =>{
+            //aca se busca la ruta de la imagen que se guardó en data-img
             const rutaImagen = e.target.getAttribute ('data-img');
             imagenMaximizada.src = rutaImagen;
             modal.classList.remove('modal-oculto');
@@ -48,6 +55,7 @@ function activarZoom() {
         })
     });
 
+    //para cerrar el zoom cuando se hace click en la cruz
     btnCerrar.addEventListener('click', () =>{
         modal.classList.remove('modal-visible');
         modal.classList.add('modal-oculto');

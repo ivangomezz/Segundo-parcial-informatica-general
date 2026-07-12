@@ -1,3 +1,4 @@
+//lista con los datos curiosos
 const datosCuriosos = [
     "Laurie Anderson fue una de las primeras artistas en combinar performance, música experimental y tecnología en la escena del arte contemporáneo.",
     "Su tema O Superman se convirtió en un éxito inesperado en 1981 y llegó al segundo puesto en los rankings del Reino Unido.",
@@ -11,11 +12,14 @@ const datosCuriosos = [
     "Sigue siendo una figura activa e influyente en el arte digital y ha experimentado con inteligencia artificial en proyectos recientes.",
 ];
 
+//captura del parrafo vacio y el boton del html
 const txtCurioso = document.getElementById('txt-curioso');
 const btnCurioso = document.getElementById('btn-curioso');
 
+//para cambiar el dato en pantalla
 btnCurioso.addEventListener('click', () => {
     const indiceAzar = Math.floor(Math.random() * datosCuriosos.length);
 
+    //reemplazo del parrafo con la curiosidad al azar
     txtCurioso.textContent = datosCuriosos[indiceAzar];
 });
